@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumo - Educação Financeira</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">Lumo</div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link">Início</a>
+                <a href="#cursos" class="nav-link">Cursos</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#contato" class="nav-link">Contato</a>
+                <button class="btn-primary" onclick="openEnrollmentModal()">Inscreva-se</button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" onclick="toggleMobileMenu()">
+                <span class="menu-icon">☰</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="nav-mobile" id="mobileMenu">
+            <a href="#home" class="nav-link-mobile" onclick="closeMobileMenu()">Início</a>
+            <a href="#cursos" class="nav-link-mobile" onclick="closeMobileMenu()">Cursos</a>
+            <a href="#sobre" class="nav-link-mobile" onclick="closeMobileMenu()">Sobre</a>
+            <a href="#contato" class="nav-link-mobile" onclick="closeMobileMenu()">Contato</a>
+            <button class="btn-primary" onclick="openEnrollmentModal(); closeMobileMenu()">Inscreva-se</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title fade-in">Aprenda a Investir com Inteligência</h1>
+                    <p class="hero-subtitle fade-in delay-1">
+                        Transforme seu futuro financeiro com nossos cursos especializados em investimentos e gestão financeira.
+                    </p>
+                    <div class="hero-buttons fade-in delay-2">
+                        <button class="btn-primary btn-lg" onclick="openEnrollmentModal()">Começar Agora</button>
+                        <a href="#cursos"><button class="btn-secondary btn-lg">Conhecer Cursos</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="cursos" class="courses-section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Nossos Cursos</h2>
+                    <p class="section-description">
+                        Desenvolva suas habilidades financeiras com conteúdo prático e aplicável ao dia a dia
+                    </p>
+                </div>
+
+                <div class="courses-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">💰</div>
+                        <h3 class="course-title">Gestão Financeira Básica</h3>
+                        <p class="course-description">
+                            Aprenda os fundamentos essenciais para organizar suas finanças pessoais e alcançar seus objetivos.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>4 semanas</span>
+                            <span class="course-level">Iniciante</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('gestao-financeira')">Saiba Mais</button>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">📊</div>
+                        <h3 class="course-title">Tipos de Investimentos</h3>
+                        <p class="course-description">
+                            Conheça as diferentes modalidades de investimento e suas características principais.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>3 semanas</span>
+                            <span class="course-level">Iniciante</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('tipos-investimentos')">Saiba Mais</button>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">📈</div>
+                        <h3 class="course-title">Introdução à Bolsa de Valores</h3>
+                        <p class="course-description">
+                            Entenda como funciona o mercado de ações e como começar a investir na bolsa.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>5 semanas</span>
+                            <span class="course-level">Intermediário</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('bolsa-valores')">Saiba Mais</button>
+                    </div>
+
+                    <!-- Course 4 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">📚</div>
+                        <h3 class="course-title">Renda Fixa na Prática</h3>
+                        <p class="course-description">
+                            Domine os investimentos em renda fixa e aprenda a montar uma carteira sólida.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>4 semanas</span>
+                            <span class="course-level">Iniciante</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('renda-fixa')">Saiba Mais</button>
+                    </div>
+
+                    <!-- Course 5 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">🎯</div>
+                        <h3 class="course-title">Investimento com Capital Limitado</h3>
+                        <p class="course-description">
+                            Descubra estratégias para começar a investir mesmo com pouco dinheiro.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>3 semanas</span>
+                            <span class="course-level">Iniciante</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('capital-limitado')">Saiba Mais</button>
+                    </div>
+
+                    <!-- Course 6 -->
+                    <div class="course-card animate-on-scroll">
+                        <div class="course-icon">🧠</div>
+                        <h3 class="course-title">Mentalidade do Investidor</h3>
+                        <p class="course-description">
+                            Desenvolva a psicologia necessária para tomar decisões financeiras inteligentes.
+                        </p>
+                        <div class="course-meta">
+                            <span class="course-duration"><span class="dot"></span>4 semanas</span>
+                            <span class="course-level">Todos os níveis</span>
+                        </div>
+                        <button class="btn-outline" onclick="showCourse('mentalidade')">Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="sobre" class="about-section">
+            <div class="container">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">10.000+</div>
+                        <div class="stat-label">Alunos Formados</div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">Cursos Disponíveis</div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">200+</div>
+                        <div class="stat-label">Horas de Conteúdo</div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="about-content">
+                    <div class="about-text animate-on-scroll">
+                        <h2 class="section-title">Por que escolher a Lumo?</h2>
+                        <p class="about-paragraph">
+                            A Lumo é uma plataforma de educação financeira comprometida em democratizar o conhecimento sobre investimentos e gestão financeira.
+                        </p>
+                        <p class="about-paragraph">
+                            Nossa missão é capacitar pessoas a tomarem decisões financeiras mais inteligentes e construírem um futuro próspero através da educação de qualidade e acessível.
+                        </p>
+                        <button class="btn-primary">Conheça Nossa História</button>
+                    </div>
+
+                    <div class="benefits-card animate-on-scroll">
+                        <h3 class="benefits-title">Benefícios da Lumo</h3>
+                        <ul class="benefits-list">
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Conteúdo atualizado com as tendências do mercado</span>
+                            </li>
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Aulas práticas com exemplos reais</span>
+                            </li>
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Certificado de conclusão reconhecido</span>
+                            </li>
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Suporte dedicado de especialistas</span>
+                            </li>
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Acesso vitalício aos materiais</span>
+                            </li>
+                            <li class="benefit-item">
+                                <span class="benefit-check">✓</span>
+                                <span>Comunidade exclusiva de alunos</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contato" class="contact-section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Entre em Contato</h2>
+                    <p class="section-description">
+                        Ficou com alguma dúvida? Estamos aqui para ajudar você a começar sua jornada financeira
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info animate-on-scroll">
+                        <div class="contact-card">
+                            <h3 class="contact-card-title">Informações de Contato</h3>
+                            <div class="contact-items">
+                                <div class="contact-item">
+                                    <div class="contact-icon">✉️</div>
+                                    <div>
+                                        <div class="contact-label">Email</div>
+                                        <div class="contact-value">contato@lumo.com.br</div>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">📞</div>
+                                    <div>
+                                        <div class="contact-label">Telefone</div>
+                                        <div class="contact-value">+55 (11) 1234-5678</div>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">📍</div>
+                                    <div>
+                                        <div class="contact-label">Endereço</div>
+                                        <div class="contact-value">
+                                            Av. Paulista, 1000<br>
+                                            São Paulo - SP, 01310-100
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hours-card">
+                            <h3 class="hours-title">Horário de Atendimento</h3>
+                            <div class="hours-list">
+                                <div class="hours-item">
+                                    <span>Segunda a Sexta:</span>
+                                    <span class="hours-time">9h às 18h</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Sábado:</span>
+                                    <span class="hours-time">9h às 13h</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Domingo:</span>
+                                    <span class="hours-time">Fechado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper animate-on-scroll">
+                        <h3 class="form-title">Envie sua Mensagem</h3>
+                        <form id="contactForm" class="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="contactName">Nome Completo</label>
+                                <input type="text" id="contactName" name="name" required placeholder="Seu nome">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" name="email" required placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Telefone</label>
+                                <input type="tel" id="contactPhone" name="phone" placeholder="(11) 12345-6789">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Mensagem</label>
+                                <textarea id="contactMessage" name="message" required rows="5" placeholder="Como podemos ajudar você?"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">
+                                📨 Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">Lumo</div>
+                    <p class="footer-description">
+                        Educação financeira de qualidade para transformar seu futuro.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">▶️</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Cursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Gestão Financeira</a></li>
+                        <li><a href="#">Investimentos</a></li>
+                        <li><a href="#">Bolsa de Valores</a></li>
+                        <li><a href="#">Renda Fixa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Empresa</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Depoimentos</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Lumo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div id="enrollmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">Inscrição - Lumo</h2>
+                    <p class="modal-subtitle">Etapa <span id="currentStep">1</span> de 4</p>
+                </div>
+                <button class="modal-close" onclick="closeEnrollmentModal()">✕</button>
+            </div>
+
+            <div class="modal-progress">
+                <div class="modal-progress-bar" id="progressBar"></div>
+            </div>
+
+            <form id="enrollmentForm" class="modal-body" onsubmit="handleEnrollmentSubmit(event)">
+                <!-- Step 1 -->
+                <div class="form-step active" id="step1">
+                    <h3 class="step-title">Informações Pessoais</h3>
+                    <div class="form-group">
+                        <label>Nome Completo *</label>
+                        <input type="text" name="fullName" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone *</label>
+                            <input type="tel" name="phone" required placeholder="(11) 12345-6789">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>CPF *</label>
+                            <input type="text" name="cpf" required placeholder="000.000.000-00">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Nascimento *</label>
+                            <input type="date" name="birthDate" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="form-step" id="step2">
+                    <h3 class="step-title">Endereço</h3>
+                    <div class="form-group">
+                        <label>CEP *</label>
+                        <input type="text" name="cep" required placeholder="00000-000">
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço *</label>
+                        <input type="text" name="address" required placeholder="Rua, avenida, etc.">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Número *</label>
+                            <input type="text" name="number" required placeholder="123">
+                        </div>
+                        <div class="form-group">
+                            <label>Complemento</label>
+                            <input type="text" name="complement" placeholder="Apto, bloco, etc.">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cidade *</label>
+                            <input type="text" name="city" required placeholder="Sua cidade">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado *</label>
+                            <select name="state" required>
+                                <option value="">Selecione</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="form-step" id="step3">
+                    <h3 class="step-title">Seleção de Curso</h3>
+                    <div class="form-group">
+                        <label>Curso *</label>
+                        <select name="selectedCourse" required>
+                            <option value="">Selecione um curso</option>
+                            <option value="gestao-financeira">Gestão Financeira Básica</option>
+                            <option value="tipos-investimentos">Tipos de Investimentos</option>
+                            <option value="bolsa-valores">Introdução à Bolsa de Valores</option>
+                            <option value="renda-fixa">Renda Fixa na Prática</option>
+                            <option value="capital-limitado">Investimento com Capital Limitado</option>
+                            <option value="mentalidade">Mentalidade do Investidor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Início Preferida *</label>
+                        <input type="date" name="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Método de Pagamento *</label>
+                        <select name="paymentMethod" required>
+                            <option value="credit-card">Cartão de Crédito</option>
+                            <option value="debit-card">Cartão de Débito</option>
+                            <option value="pix">PIX</option>
+                            <option value="boleto">Boleto Bancário</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="form-step" id="step4">
+                    <h3 class="step-title">Informações Adicionais</h3>
+                    <div class="form-group">
+                        <label>Como você conheceu a Lumo?</label>
+                        <select name="howDidYouHear">
+                            <option value="">Selecione</option>
+                            <option value="google">Google</option>
+                            <option value="social-media">Redes Sociais</option>
+                            <option value="friend">Indicação de Amigo</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="other">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nível de Experiência em Investimentos</label>
+                        <select name="investmentExperience">
+                            <option value="beginner">Iniciante</option>
+                            <option value="intermediate">Intermediário</option>
+                            <option value="advanced">Avançado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quais são seus objetivos financeiros?</label>
+                        <textarea name="goals" rows="4" placeholder="Conte-nos sobre seus objetivos..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="prevBtn" onclick="previousStep()" style="display: none;">
+                        Voltar
+                    </button>
+                    <button type="button" class="btn-primary" id="nextBtn" onclick="nextStep()">
+                        Próximo
+                    </button>
+                    <button type="submit" class="btn-primary" id="submitBtn" style="display: none;">
+                        Finalizar Inscrição
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
